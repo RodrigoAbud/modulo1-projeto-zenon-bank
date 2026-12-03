@@ -8,13 +8,15 @@ import java.util.*;
 
 public class TransactionIngestor {
 
-    public List<Transaction> read(String fileName) {
+    public static final int MAX_SIZE = 50000;
+
+    public List<Transaction> read(String fileName, long limitSize) {
         Path path = Path.of(fileName);
         try {
             List<String> lines = Files.readAllLines(path);
             return lines.stream()
                     .skip(1)
-                    .limit(1000)
+                    .limit(MAX_SIZE)
                     .map(this::parseTransaction)
                     .filter(Optional::isPresent)
                     .map(Optional::get)
@@ -47,7 +49,7 @@ public class TransactionIngestor {
             boolean isFraud = "1".equals(chunks[9]);
             boolean isFlaggedFraud = "1".equals(chunks[10]);
 
-            IO.println(transactionType);
+//            IO.println(transactionType);
             return Optional.of(new Transaction(step, transactionType, amount, origin, recipient, isFraud, isFlaggedFraud));
         } catch (Exception e) {
             System.err.println("Erro ao fazer parse: " + line + " | " + e);
