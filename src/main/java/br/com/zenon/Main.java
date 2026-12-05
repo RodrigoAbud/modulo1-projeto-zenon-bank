@@ -50,6 +50,34 @@ public class Main {
         fraudAnalyzer.countFraudByType().forEach((type, count) ->
                 IO.println("- %s: %d".formatted(type, count)));
 
+        IO.println("----------------------------------------------");
+
+        TransactionRepository transactionRepository;
+
+        transactionRepository = new TransactionListRepository(transactions);
+        String notFoundOriginName = "C12345";
+        transactionRepository.findByOriginName(notFoundOriginName)
+                .ifPresentOrElse(IO::println, () -> IO.println("transacao nao encontrada para o nome: " + notFoundOriginName));
+
+        IO.println("----------------------------------------------");
+
+        String existingOriginName = "C1868032458";
+        long start = System.nanoTime();
+        transactionRepository.findByOriginName(existingOriginName)
+                .ifPresentOrElse(IO::println, () -> IO.println("transacao nao encontrada para o nome: " + existingOriginName));
+        long end = System.nanoTime();
+        IO.println("Tempo de busca List(ms): " + (end - start) / 1_000_000.0);
+
+        IO.println("----------------------------------------------");
+
+        transactionRepository = new TransactionMapRepository(transactions);
+
+        start = System.nanoTime();
+        transactionRepository.findByOriginName(existingOriginName)
+                .ifPresentOrElse(IO::println, () -> IO.println("transacao nao encontrada para o nome: " + existingOriginName));
+        end = System.nanoTime();
+        IO.println("Tempo de busca Map(ms): " + (end - start) / 1_000_000.0);
+
 
     }
 }

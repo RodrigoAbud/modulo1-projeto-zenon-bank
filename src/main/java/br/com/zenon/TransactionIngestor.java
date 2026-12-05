@@ -8,7 +8,7 @@ import java.util.*;
 
 public class TransactionIngestor {
 
-    public static final int MAX_SIZE = 50000;
+    public static final int MAX_SIZE = 100000;
 
     public List<Transaction> read(String fileName, long limitSize) {
         Path path = Path.of(fileName);
